@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты и реквизиты — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .page-title { font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 24px; }
+    .contacts-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 30px; margin-bottom: 50px; align-items: start; }
+    .contact-card, .map-card { background: #fff; border: 1px solid var(--line); padding: 25px; }
+    .c-row { display: flex; gap: 15px; margin-bottom: 18px; font-size: 14.5px; align-items: flex-start; }
+    .c-row strong { display: block; color: var(--dark); font-weight: 700; margin-bottom: 3px; }
+    .c-row a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .c-row a:hover { text-decoration: underline; }
+    .c-row span { color: var(--muted); font-size: 13px; }
+    .req-box { background: #f8fafc; border: 1px dashed var(--line); padding: 20px; margin-top: 25px; font-size: 13.5px; color: var(--text); line-height: 1.6; }
+    .req-box strong { color: var(--dark); }
+    .btn-copy { display: inline-block; margin-top: 15px; background: var(--light-blue); color: var(--primary); border: 1px solid var(--line); padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s; }
+    .btn-copy:hover { background: #dfe3f0; }
+    .map-card { padding: 0; overflow: hidden; height: 100%; min-height: 450px; }
+    .map-card iframe { width: 100%; height: 100%; border: none; display: block; min-height: 450px; }
+    @media (max-width: 980px) { .contacts-grid { grid-template-columns: 1fr; } .map-card { min-height: 350px; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-flex">
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
+      <div>Пн–Пт: 08:00 – 17:00 • <a href="mailto:aviragrupp@mail.ru" style="color:var(--accent); font-weight:700;">aviragrupp@mail.ru</a></div>
+    </div>
+  </div>
+
+  <header class="header-main">
+    <div class="container header-row">
+      <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
+      <nav class="nav">
+        <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="brands.html">Бренды</a><a href="about.html">О компании</a><a href="contacts.html" class="active">Контакты</a>
+      </nav>
+      <form class="search-wrap" action="search.html" method="get"><input type="text" name="q" placeholder="Поиск по каталогу..." /><button type="submit">Поиск</button></form>
+      <div class="header-info">
+        <div><a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a><span class="hours">Офис: +375 (162) 25-72-68</span></div>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Контакты</span></div>
+    <h1 class="page-title">Контакты и реквизиты</h1>
+
+    <div class="contacts-grid">
+      <div class="contact-card">
+        <div class="c-row"><div><strong>Телефоны:</strong><a href="tel:+375297239090">+375 (29) 723-90-90</a> (мтс)<br><a href="tel:+375162257268">+375 (162) 25-72-68</a> (Городской)</div></div>
+        <div class="c-row"><div><strong>Email:</strong><a href="mailto:aviragrupp@mail.ru">aviragrupp@mail.ru</a></div></div>
+        <div class="c-row"><div><strong>Адрес и режим работы:</strong>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201<br><span>Пн–Пт: 08:00 – 17:00 • Сб, Вс: выходной</span></div></div>
+        <div class="req-box" id="reqText"><strong>ЧТУП «АвираГруппСтрой»</strong><br>УНП: 291345507<br>Юридический адрес: 224030, г. Брест, ул. Карла Маркса, 58<br>Фактический адрес: 224000, г. Брест, ул. Дмитрия Донского, 8Б, пом. 201<br>Email: aviragrupp@mail.ru</div>
+        <button class="btn-copy" id="copyBtn" onclick="copyReq(this)">Скопировать реквизиты</button>
+      </div>
+      <div class="map-card"><iframe src="https://yandex.ru/map-widget/v1/?text=Брест,%20улица%20Дмитрия%20Донского,%208Б&z=16" allowfullscreen="true"></iframe></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });
+    function copyReq(btn) {
+      var text = document.getElementById('reqText').innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = 'Скопировано!'; btn.style.color = '#166534'; btn.style.borderColor = '#bbf7d0';
+          setTimeout(function() { btn.textContent = 'Скопировать реквизиты'; btn.style.color = 'var(--primary)'; btn.style.borderColor = 'var(--line)'; }, 2000);
+        });
+      } else { alert('Копирование не поддерживается вашим браузером.'); }
+    }
+  </script>
+</body>
+</html>

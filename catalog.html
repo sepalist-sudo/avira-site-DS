@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог товаров и запасных частей — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .page-head h1 { font-size: 24px; font-weight: 800; color: var(--dark); }
+    .page-head div { font-size: 13px; color: var(--muted); }
+    .screenshot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 26px; padding-bottom: 36px; align-items: start; }
+    .s-col { display: flex; flex-direction: column; gap: 20px; }
+    .s-block { display: flex; align-items: flex-start; gap: 13px; }
+    .s-ico { width: 36px; height: 36px; flex-shrink: 0; margin-top: 2px; color: var(--primary); }
+    .s-ico svg { width: 36px; height: 36px; display: block; }
+    .s-text h3 { font-size: 14.5px; font-weight: 700; color: var(--dark); line-height: 1.25; margin-bottom: 4px; }
+    .s-text h3 a { color: inherit; text-decoration: none; transition: 0.2s; }
+    .s-text h3 a:hover { color: var(--accent); text-decoration: underline; }
+    .s-sub { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .s-sub a { color: var(--primary); text-decoration: none; border-bottom: 1px solid rgba(59,74,122,0.3); transition: 0.15s; }
+    .s-sub a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .parts-bar { background: var(--light-blue); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0; padding: 18px 24px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .parts-bar h2 { font-size: 16.5px; color: var(--dark); margin-bottom: 3px; font-weight: 800; }
+    .parts-bar p { font-size: 13px; color: #475569; }
+    .btn-accent { background: var(--accent); color: #fff; font-weight: 800; font-size: 13.5px; padding: 11px 20px; border-radius: 0; white-space: nowrap; transition: 0.2s; text-decoration: none; display: inline-block; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    @media (max-width: 1100px) { .screenshot-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .screenshot-grid { grid-template-columns: 1fr; } .page-head { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-flex">
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
+      <div>Пн–Пт: 08:00 – 17:00 • <a href="mailto:aviragrupp@mail.ru" style="color:var(--accent); font-weight:700;">aviragrupp@mail.ru</a></div>
+    </div>
+  </div>
+
+  <header class="header-main">
+    <div class="container header-row">
+      <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
+      <nav class="nav">
+        <a href="index.html">Главная</a><a href="catalog.html" class="active">Каталог</a><a href="brands.html">Бренды</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a>
+      </nav>
+      <form class="search-wrap" action="search.html" method="get"><input type="text" name="q" placeholder="Поиск по артикулу или названию..." /><button type="submit">Поиск</button></form>
+      <div class="header-info">
+        <div><a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a><span class="hours">Офис: +375 (162) 25-72-68</span></div>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Каталог продукции</span></div>
+    <div class="page-head"><h1>Каталог товаров и запасных частей</h1><div>Кликните по разделу или подразделу для просмотра товаров • aviragrupp@mail.ru</div></div>
+
+    <div class="screenshot-grid">
+      <div class="s-col">
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 11h16l3 3v4l-3 3H14l-2 9H8l2-9H6v-10z" fill="var(--light-blue)"/><path d="M25 14h6v4h-6zM31 16h4"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Электроинструмент">Электроинструмент</a></h3><div class="s-sub"><a href="search.html?q=шуруповерты">шуруповерты</a>, <a href="search.html?q=дрели">дрели</a>, <a href="search.html?q=перфораторы">перфораторы</a>, <a href="search.html?q=углошлифмашины">углошлифмашины</a>, <a href="search.html?q=циркулярные%20пилы">циркулярные пилы</a>, <a href="search.html?q=лобзик">лобзиковые пилы</a>, <a href="search.html?q=торцовочные%20пилы">торцовочные пилы</a>, <a href="search.html?q=фрезеры">фрезеры</a>, <a href="search.html?q=гайковерты">гайковерты</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4v18M14 4h8M13 22h10l-1 10h-8l-1-10z" fill="var(--light-blue)"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Садовая техника">Садовый инструмент</a></h3><div class="s-sub"><a href="search.html?q=лопаты">лопаты</a>, <a href="search.html?q=грабли">грабли</a>, <a href="search.html?q=опрыскиватели">опрыскиватели</a>, <a href="search.html?q=шланг">шланги и муфты</a>, <a href="search.html?q=секатор">секаторы и кусторезы</a>, <a href="search.html?q=Fiskars">садовый инструмент Fiskars</a>, <a href="search.html?q=Startul">Startul</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 6h16l-2 10H12L10 6z" fill="var(--light-blue)"/><path d="M16 16v14h4V16"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Ручной инструмент">Ручной инструмент</a></h3><div class="s-sub"><a href="search.html?q=STARTUL">STARTUL</a>, <a href="search.html?q=ВОЛАТ">ВОЛАТ</a>, <a href="search.html?q=TOPTUL">TOPTUL</a>, <a href="search.html?q=слесарн">слесарный инструмент</a>, <a href="search.html?q=малярн">малярный инструмент</a>, <a href="search.html?q=отделочн">отделочный инструмент</a>, <a href="search.html?q=общестроительн">строительный инструмент</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="9" width="18" height="18" fill="var(--light-blue)"/><path d="M25 23h6v4H7"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Измерительный инструмент">Измерительный инструмент</a></h3><div class="s-sub"><a href="search.html?q=дальномеры">дальномеры</a>, <a href="search.html?q=правила">правила</a>, <a href="search.html?q=рулетки">рулетки</a>, <a href="search.html?q=уровни">уровни</a>, <a href="search.html?q=угломеры">угломеры</a>, <a href="search.html?q=угольники">угольники</a>, <a href="search.html?q=нивелиры%20лазерные">нивелиры лазерные</a>, <a href="search.html?q=штативы">штативы</a>, <a href="search.html?q=держатели">держатели</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="24" height="12" fill="var(--light-blue)"/><circle cx="11" cy="28" r="3"/><circle cx="25" cy="28" r="3"/><path d="M12 14V9h12v5"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Пневмо">Пневматическое и гидравл. оборудование</a></h3><div class="s-sub"><a href="search.html?q=компрессоры">компрессоры</a>, <a href="search.html?q=пневмошлифмашины">пневмошлифмашины</a>, <a href="search.html?q=пневмогайковерты">пневмогайковерты</a>, <a href="search.html?q=краскопульт">краскопульты</a>, <a href="search.html?q=регуляторы">регуляторы</a>, <a href="search.html?q=отбойные%20пневмомолотки">отбойные пневмомолотки</a>, <a href="search.html?q=домкраты">домкраты</a>, <a href="search.html?q=шланги">шланги</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="14" height="18" fill="var(--light-blue)"/><path d="M14 10V6h6v4M24 16h5l3 8"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Очистители">Очистители (мойки) высокого давления</a></h3><div class="s-sub"><a href="search.html?q=ECO">ECO</a>, <a href="search.html?q=WORTEX">WORTEX</a>, <a href="search.html?q=DGM">DGM</a>, <a href="search.html?q=MAKITA">MAKITA</a></div></div></div>
+      </div>
+
+      <div class="s-col">
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="6" width="18" height="8" fill="var(--light-blue)"/><path d="M26 10h4v8H17v12"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Строительные и отделочные материалы">Строительные и отделочные материалы</a></h3><div class="s-sub"><a href="search.html?q=герметики">герметики</a>, <a href="search.html?q=краски">краски</a>, <a href="search.html?q=лаки">лаки</a>, <a href="search.html?q=грунтовки">грунтовки</a>, <a href="search.html?q=клей">клей</a>, <a href="search.html?q=пена%20монтажная">пена монтажная</a>, <a href="search.html?q=уплотнит">уплотнители</a>, <a href="search.html?q=пистолеты%20для%20пены">пистолеты для пены</a>, <a href="search.html?q=пленка%20укрывная">пленка укрывная</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="12" fill="var(--light-blue)"/><circle cx="18" cy="18" r="4" fill="#fff"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Оснастка">Оснастка к электроинструменту</a></h3><div class="s-sub"><a href="search.html?q=абразив">абразивный инструмент</a>, <a href="search.html?q=алмазные%20круги">алмазные круги</a>, <a href="search.html?q=отрезн">отрезные круги</a>, <a href="search.html?q=лобзик">пилки лобзиковые</a>, <a href="search.html?q=диски%20пильные">диски пильные</a>, <a href="search.html?q=шлифлент">шлифленты</a>, <a href="search.html?q=сверла">сверла</a>, <a href="search.html?q=биты">биты</a>, <a href="search.html?q=буры">буры</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 28V14a6 6 0 0 1 12 0v3M19 17h6" stroke-width="2.5"/><path d="M6 28h10" stroke-width="3"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Сантехника">Сантехника</a></h3><div class="s-sub"><a href="search.html?q=смесител">смесители из латуни</a>, <a href="search.html?q=смесител">смесители из цинка</a>, <a href="search.html?q=сифон">сифоны и арматура</a>, <a href="search.html?q=фитинг">фитинги и краны из латуни</a>, <a href="search.html?q=ПНД">ПНД фитинги и трубы</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><polygon points="18,6 28,12 28,24 18,30 8,24 8,12" fill="var(--light-blue)"/><circle cx="18" cy="18" r="5" fill="#fff"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Крепеж">Крепеж</a></h3><div class="s-sub"><a href="search.html?q=саморезы%20и%20шурупы">саморезы и шурупы</a>, <a href="search.html?q=дюбел">дюбели</a>, <a href="search.html?q=гвозди">гвозди</a>, <a href="search.html?q=анкер">анкеры</a>, <a href="search.html?q=болт">болты</a>, <a href="search.html?q=гайки">гайки</a>, <a href="search.html?q=заклепки">заклепки</a>, <a href="search.html?q=метрический%20крепеж">метрический крепеж</a>, <a href="search.html?q=скобян">скобянка</a>, <a href="search.html?q=хомут">хомуты и стяжки</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="10" width="22" height="16" fill="var(--light-blue)"/><path d="M12 10V6h12v4M12 21h4M20 21h4"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Сварочное">Сварочное оборудование и материалы</a></h3><div class="s-sub"><a href="search.html?q=полуавтоматы">полуавтоматы</a>, <a href="search.html?q=инверторы">инверторы</a>, <a href="search.html?q=TIG">TIG</a>, <a href="search.html?q=плазм">плазморезы</a>, <a href="search.html?q=редукторы">редукторы</a>, <a href="search.html?q=горелк">газовые горелки и резаки</a>, <a href="search.html?q=электроды">электроды</a>, <a href="search.html?q=проволока%20сварочная">проволока сварочная</a>, <a href="search.html?q=маски">маски</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12l4-4h8l4 4v18H10V12z" fill="var(--light-blue)"/><path d="M10 18h16M10 24h16"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Средства индивидуальной защиты">Средства индивидуальной защиты и спецодежда</a></h3><div class="s-sub"><a href="search.html?q=брюки">брюки</a>, <a href="search.html?q=перчатки">перчатки</a>, <a href="search.html?q=рукавицы">рукавицы</a>, <a href="search.html?q=краги">краги</a>, <a href="search.html?q=очки">очки</a>, <a href="search.html?q=маски">маски</a>, <a href="search.html?q=полумаски">полумаски</a>, <a href="search.html?q=спецодежда">спецодежда</a>, <a href="search.html?q=каск">каски</a>, <a href="search.html?q=наушники">наушники</a>, <a href="search.html?q=беруши">беруши</a></div></div></div>
+      </div>
+
+      <div class="s-col">
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="8" width="24" height="20" fill="var(--light-blue)"/><circle cx="18" cy="18" r="6"/><path d="M18 12v12M12 18h12"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Нагреватели">Климатическое оборудование ❄</a></h3><div class="s-sub"><a href="search.html?q=маслян">масляные обогреватели</a>, <a href="search.html?q=газовые%20нагреватели">газовые нагреватели</a>, <a href="search.html?q=дизельные%20нагреватели">дизельные нагреватели</a>, <a href="search.html?q=электрические%20нагреватели">электрические нагреватели</a>, <a href="search.html?q=нагревател">тепловентиляторы</a>, <a href="search.html?q=конвекторы">конвекторы</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 22a7 7 0 1 1 10 0v4H13v-4z" fill="var(--light-blue)"/><path d="M15 26v4h6v-4"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Электротехническая продукция">Электротехническая продукция</a></h3><div class="s-sub"><a href="search.html?q=мультиметр">мультиметры</a>, <a href="search.html?q=прожекторы">прожекторы</a>, <a href="search.html?q=фонари">фонари</a>, <a href="search.html?q=светильник">светильники</a>, <a href="search.html?q=удлинители">удлинители</a>, <a href="search.html?q=кабель">кабель</a>, <a href="search.html?q=провод">провод</a>, <a href="search.html?q=паяльники">паяльники</a>, <a href="search.html?q=припой">припой</a>, <a href="search.html?q=канифоль">канифоль</a>, <a href="search.html?q=лампы">лампы</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="12" width="24" height="16" fill="var(--light-blue)"/><path d="M13 12V8h10v4M6 19h24"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Хозтовары">Хозтовары</a></h3><div class="s-sub"><a href="search.html?q=изолента">изолента</a>, <a href="search.html?q=скотч">скотч</a>, <a href="search.html?q=ленты">ленты</a>, <a href="search.html?q=замки">замки</a>, <a href="search.html?q=защелк">защелки</a>, <a href="search.html?q=ящики%20инструментальные">ящики инструментальные</a>, <a href="search.html?q=веревка">веревка</a>, <a href="search.html?q=шпагат">шпагат</a>, <a href="search.html?q=снегов">снеговые лопаты</a>, <a href="search.html?q=щетк">щетки и скребки</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="22" height="22" fill="var(--light-blue)"/><circle cx="18" cy="18" r="7" fill="#fff"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Вентиляция">Вентиляция</a></h3><div class="s-sub"><a href="search.html?q=вентиляторы%20вытяжные">вентиляторы вытяжные</a>, <a href="search.html?q=воздуховоды">воздуховоды</a>, <a href="search.html?q=анемостаты%20и%20диффузоры">анемостаты и диффузоры</a>, <a href="search.html?q=решетки">решетки</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 8a5 5 0 0 0 5 5l8 8a5 5 0 0 0 5 5l-3 3a5 5 0 0 1-5-5l-8-8a5 5 0 0 1-5-5l3-3z" fill="var(--light-blue)"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Автомобильные товары">Автомобильные товары, наборы инструментов</a></h3><div class="s-sub"><a href="search.html?q=автомобильные%20наборы">автомобильные наборы</a>, <a href="search.html?q=зарядные%20устройства">зарядные устройства</a>, <a href="search.html?q=пуско-зарядные%20устройства">пуско-зарядные устройства</a>, <a href="search.html?q=провода%20прикуривания">провода прикуривания</a>, <a href="search.html?q=автослесарный%20инструмент">автослесарный инструмент</a>, <a href="search.html?q=смазки">смазки</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="8" width="14" height="20" fill="var(--light-blue)"/><path d="M18 4v4M18 28v4M7 18h4M25 18h4"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Насосы">Насосы и насосное оборудование</a></h3><div class="s-sub"><a href="search.html?q=станции%20водоснабжения">станции водоснабжения</a>, <a href="search.html?q=насосы%20вибрационные">насосы вибрационные</a>, <a href="search.html?q=насосы%20погружные">насосы погружные</a>, <a href="search.html?q=насосы%20скважинные">насосы скважинные</a>, <a href="search.html?q=насосы%20циркуляционные">насосы циркуляционные</a></div></div></div>
+      </div>
+
+      <div class="s-col">
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14l10-6 6 10-10 6-6-10z" fill="var(--light-blue)"/><path d="M8 28h20M14 24v4M22 20v8"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Строительное оборудование">Строительное оборудование</a></h3><div class="s-sub"><a href="search.html?q=бетоносмесители">бетоносмесители</a>, <a href="search.html?q=бензорезы">бензорезы</a>, <a href="search.html?q=виброплиты">виброплиты</a>, <a href="search.html?q=электростанции">электростанции</a>, <a href="search.html?q=мотопомпы">мотопомпы</a>, <a href="search.html?q=тачки%20и%20тележки">тачки и тележки (рохли)</a>, <a href="search.html?q=лестницы">лестницы</a>, <a href="search.html?q=станки">станки</a>, <a href="search.html?q=строп">стропы</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="5" fill="var(--light-blue)"/><circle cx="24" cy="22" r="5" fill="var(--light-blue)"/><path d="M16 16l4 4" stroke-dasharray="2 2"/></svg></div><div class="s-text"><h3><a href="search.html?cat=Хранение">Хранение инструмента</a></h3><div class="s-sub"><a href="search.html?q=ящики">Ящики</a>, <a href="search.html?q=сумки">сумки</a>, <a href="search.html?q=пояса">пояса</a>, <a href="search.html?q=тележк">тележки для инструмента</a></div></div></div>
+        <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="6" fill="var(--light-blue)"/><circle cx="24" cy="24" r="5" fill="var(--light-blue)"/><circle cx="14" cy="14" r="2" fill="#fff"/><circle cx="24" cy="24" r="1.5" fill="#fff"/></svg></div><div class="s-text"><h3><a href="mailto:aviragrupp@mail.ru?subject=Заявка%20на%20запасные%20части">Запасные части</a></h3><div class="s-sub">Заказ запчастей по каталогу (якоря, статоры, редукторы, щетки, кнопки, поршневые, карбюраторы)</div></div></div>
+      </div>
+    </div>
+
+    <div class="parts-bar">
+      <div><h2>Подбор и поставка запасных частей для электро- и бензоинструмента</h2><p>Отправьте модель инструмента или артикул детали по схеме на почту <strong>aviragrupp@mail.ru</strong> — подберем запчасти и выставим счет по безналичному расчету.</p></div>
+      <a href="mailto:aviragrupp@mail.ru?subject=Заявка%20на%20запасные%20части" class="btn-accent">Заказать запчасти на почту</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script>window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });</script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поиск товаров по каталогу — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    
+    .search-panel { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .search-panel h1 { font-size: 22px; font-weight: 800; color: var(--dark); }
+    .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .brand-select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 0; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
+    
+    /* --- Подгруппы: кнопки-фильтры сверху --- */
+    .subcat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; padding: 9px 13px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; border-radius: 0; transition: 0.15s; font-family: inherit; }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip .chip-count { font-size: 12px; font-weight: 800; opacity: 0.65; }
+    .chip.active .chip-count { opacity: 0.9; }
+    .chip-toggle { border-style: dashed; color: var(--accent); font-weight: 800; }
+    .chip-toggle:hover { border-color: var(--accent); background: #faf5fd; color: var(--accent); }
+    
+    /* --- Заголовок группы в списке результатов --- */
+    .group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 14px 0 4px; padding: 8px 4px 6px; border-bottom: 2px solid var(--line); font-size: 15px; font-weight: 800; color: var(--dark); }
+    .group-head .cnt { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: none; }
+    .group-head:first-child { margin-top: 0; }
+    
+    .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+    .results-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 30px; }
+    
+    .list-item { display: flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 15px; transition: 0.2s; }
+    .list-item:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .list-img { width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 0; padding: 5px; border: 1px solid #f1f5f9; }
+    .list-info { flex-grow: 1; display: flex; flex-direction: column; }
+    .list-actions { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+    /* Описание в списке свёрнуто — разворачивается по кнопке */
+    .list-desc { font-size: 12px; color: #64748b; margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .list-desc.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    .desc-toggle { align-self: flex-start; background: none; border: none; padding: 8px 0; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; font-family: inherit; }
+    .desc-toggle:hover { text-decoration: underline; }
+    
+    .list-price { font-size: 20px; font-weight: 900; color: var(--price); }
+    .list-price-none { font-size: 14px; font-weight: 600; color: #94a3b8; }
+    
+    .load-more-wrap { text-align: center; padding-bottom: 40px; }
+    .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 0; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+    .btn-more:hover { background: var(--primary-hover); }
+    
+    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 0; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
+    .toast-notification.show { transform: translateY(0); opacity: 1; }
+    .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
+
+    @media (max-width: 768px) { 
+      .list-item { flex-direction: column; align-items: flex-start; }
+      .list-img { width: 100%; height: 200px; margin-bottom: 15px; }
+      .list-actions { width: 100%; text-align: left; align-items: flex-start; margin-top: 15px; border-top: 1px solid var(--line); padding-top: 15px; }
+      .list-actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-flex">
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
+      <div>Пн–Пт: 08:00 – 17:00 • <a href="mailto:aviragrupp@mail.ru" style="color:var(--accent); font-weight:700;">aviragrupp@mail.ru</a></div>
+    </div>
+  </div>
+
+  <header class="header-main">
+    <div class="container header-row">
+      <a href="index.html" class="logo">
+        <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html" class="active">Каталог</a>
+        <a href="brands.html">Бренды</a>
+        <a href="about.html">О компании</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <form class="search-wrap" action="search.html" method="get">
+        <input type="text" name="q" id="qInput" placeholder="Поиск по артикулу или названию..." />
+        <button type="submit">Поиск</button>
+      </form>
+      <div class="header-info">
+        <div>
+          <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
+          <span class="hours">Офис: +375 (162) 25-72-68</span>
+        </div>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="breadcrumbCat">Поиск</span>
+    </div>
+    
+    <div class="search-panel">
+      <h1 id="resHeading">Загрузка базы товаров...</h1>
+      <div class="filter-controls">
+        <select id="brandFilter" class="brand-select" onchange="runSearch()">
+          <option value="">Все торговые марки</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="subcat-chips" id="subcatChips" style="display: none;"></div>
+    <div class="status-box" id="statusBox">Подождите, загружаем прайс-листы...</div>
+    <div class="results-list" id="resultsList"></div>
+    
+    <div class="load-more-wrap" id="moreWrap" style="display:none;">
+      <button type="button" class="btn-more" onclick="showMore()">Показать еще товары</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast-notification">
+    <strong>Успешно!</strong>
+    <span id="toastText">Товар добавлен в корзину</span>
+  </div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  
+  <script>
+    window.allProducts = [];
+    var filteredProducts = [];
+    var shownCount = 0;
+    var PAGE_SIZE = 40;
+    var currentCat = '';        // раздел из URL (cat)
+    var selectedSubcat = '';    // выбранная подгруппа
+    var lastGroup = null;       // для заголовков групп при догрузке
+    var groupCounts = {};       // сколько товаров в каждой подгруппе
+
+    // Подгруппа товара: 3-й уровень, если есть, иначе 2-й
+    function grp(p) {
+      var c3 = (p.cat3 || '').trim();
+      if (c3) return c3;
+      var c2 = (p.cat2 || '').trim();
+      if (c2) return c2;
+      return 'Прочее';
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      var params = new URLSearchParams(window.location.search);
+      var qParam = params.get('q') || '';
+      var brandParam = params.get('brand') || '';
+      currentCat = params.get('cat') || '';
+      selectedSubcat = params.get('subcat') || '';
+
+      document.getElementById('qInput').value = qParam;
+      if (currentCat) { document.getElementById('breadcrumbCat').textContent = currentCat; }
+
+      loadAllProducts(function(loadedProducts) {
+        window.allProducts = loadedProducts;
+        if (allProducts.length > 0) {
+          // Список брендов без дублей по регистру (MAKITA / Makita — один бренд)
+          var bf = document.getElementById('brandFilter');
+          var seenBrands = {};
+          var brands = [];
+          allProducts.forEach(function(p) {
+            var b = (p.brand || '').trim();
+            if (!b) return;
+            var key = b.toUpperCase();
+            if (seenBrands[key]) return;
+            seenBrands[key] = true;
+            brands.push(b);
+          });
+          brands.sort(function(a, b) { return a.localeCompare(b); });
+          brands.forEach(function(b) { var opt = document.createElement('option'); opt.value = b; opt.textContent = b; bf.appendChild(opt); });
+
+          // Предвыбор бренда из ссылки: search.html?brand=XXX
+          if (brandParam) {
+            var wanted = brandParam.trim().toUpperCase();
+            for (var oi = 0; oi < bf.options.length; oi++) {
+              if (bf.options[oi].value.toUpperCase() === wanted) { bf.value = bf.options[oi].value; break; }
+            }
+          }
+          runSearch();
+        } else {
+          document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>';
+        }
+      });
+    });
+
+    // Привязка разделов каталога к реальным разделам прайсов.
+    // p — начало названия раздела (точное совпадение с начала), c — вхождение подстроки.
+    var CAT_RULES = {
+      'электроинструмент': { p: ['электроинструмент'], c: ['аккумуляторн'] },
+      'садовая техника': { p: ['садовая техника', 'садовый инструмент'], c: ['снегоубор', 'культиватор', 'газонокосилк', 'мотоблок', 'триммер', 'мотокос', 'кусторез', 'секатор', 'воздуходувк', 'опрыскиват', 'мотобур', 'бензопил', 'высоторез', 'дровокол', 'цепные пилы', 'цепи и шины', 'леска', 'шланги садовые', 'сеялки', 'райдер'] },
+      'ручной инструмент': { p: ['ручной инструмент'], c: [] },
+      'измерительный инструмент': { p: ['измерительн'], c: [] },
+      'силовая техника': { p: ['силовая техника'], c: [] },
+      'пневмо': { p: ['пневмо', 'пневматическое'], c: ['компрессор'] },
+      'очистители': { p: ['очистители'], c: ['высокого давления'] },
+      'строительные и отделочные материалы': { p: ['строительные и отделочные материалы'], c: [] },
+      'оснастка': { p: ['оснастка'], c: ['расходник'] },
+      'сантехника': { p: ['сантехника'], c: [] },
+      'крепеж': { p: ['крепеж'], c: [] },
+      'сварочное': { p: ['сварочн'], c: [] },
+      'средства индивидуальной защиты': { p: ['средства индивидуальной защиты', 'средства защиты'], c: [] },
+      'нагреватели': { p: ['нагревател'], c: ['тепловые пушки', 'осушител'] },
+      'электротехническая продукция': { p: ['электротехническая'], c: [] },
+      'хозтовары': { p: ['хозтовары'], c: [] },
+      'вентиляция': { p: ['вентиляция'], c: [] },
+      'автомобильные товары': { p: ['автомобильные товары'], c: [] },
+      'насосы': { p: ['насосы'], c: ['насос', 'баки мембранные', 'рукава напорные', 'станции водоснабжения'] },
+      'строительное оборудование': { p: ['строительное оборудование'], c: ['строительная техника'] },
+      'хранение': { p: ['хранение'], c: ['сумки и ящики для инструмента', 'тележки инструментальные', 'органайзер'] },
+      'запасные части': { p: ['запасные части'], c: ['запчаст'] }
+    };
+
+    function catMatches(p, cat) {
+      var cl = cat.toLowerCase();
+      var c1 = (p.cat1 || '').toLowerCase();
+      var c2 = (p.cat2 || '').toLowerCase();
+      var r = CAT_RULES[cl];
+      if (!r) { return (c1 + ' ' + c2).indexOf(cl) !== -1; }
+      for (var i = 0; i < r.p.length; i++) { if (c1.indexOf(r.p[i]) === 0 || c2.indexOf(r.p[i]) === 0) return true; }
+      for (var j = 0; j < r.c.length; j++) { if (c1.indexOf(r.c[j]) !== -1 || c2.indexOf(r.c[j]) !== -1) return true; }
+      return false;
+    }
+
+    // Синонимы и варианты написания для подборок из каталога
+    var Q_SYNONYMS = {
+      'углошлифмашины': ['угловая шлифмашин', 'угловые шлифмашины', 'ушм'],
+      'циркулярные пилы': ['циркулярн', 'дисковые пилы'],
+      'насосы вибрационные': ['вибрационн'],
+      'насосы погружные': ['погружн'],
+      'насосы скважинные': ['скважинн'],
+      'насосы циркуляционные': ['циркуляционн'],
+      'станции водоснабжения': ['насосные станции'],
+      'электростанции': ['электростанц'],
+      'бетоносмесители': ['бетоносмесител'],
+      'мотопомпы': ['мотопомп'],
+      'бензорезы': ['бензорез'],
+      'виброплиты': ['виброплит'],
+      'пневмошлифмашины': ['пневмошлифмашин'],
+      'пленка укрывная': ['пленк'],
+      'газовые нагреватели': ['нагреватели воздуха газовые'],
+      'дизельные нагреватели': ['нагреватели воздуха дизельные'],
+      'электрические нагреватели': ['нагреватели воздуха электрические'],
+      'провода прикуривания': ['прикуривани'],
+      'пистолеты для пены': ['пистолет для пены'],
+      'фонари': ['фонар'],
+      'лампы': ['ламп'],
+      'сверла': ['сверло'],
+      'краски': ['краска'],
+      'фитинг': ['фитинги'],
+      'гайки': ['гайка']
+    };
+
+    // Варианты запроса: сам запрос, синонимы и формы без окончаний (мн. число, падежи)
+    function queryTerms(q) {
+      var terms = [q];
+      if (Q_SYNONYMS[q]) { terms = terms.concat(Q_SYNONYMS[q]); }
+      var base = q;
+      for (var k = 0; k < 2; k++) {
+        if (base.length >= 7 && /[аеиоуыэюя]$/.test(base)) { base = base.slice(0, -1); terms.push(base); }
+        else { break; }
+      }
+      return terms;
+    }
+
+    function runSearch() {
+      var q = document.getElementById('qInput').value.toLowerCase().trim();
+      var brand = document.getElementById('brandFilter').value;
+      var cat = currentCat;
+
+      // Отбор по разделу + поиску + бренду (без учёта выбранной подгруппы —
+      // чтобы список подгрупп всегда показывал все доступные варианты)
+      var qTerms = q ? queryTerms(q) : [];
+      var base = allProducts.filter(function(p) {
+        var matchCat = !cat || catMatches(p, cat);
+        // ищем по названию, артикулу, бренду, разделу и подкатегории (с учётом форм слова)
+        var matchQ = !q;
+        if (q) {
+          var haystack = ((p.name || '') + ' ' + (p.art || '') + ' ' + (p.brand || '') + ' ' + (p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
+          for (var ti = 0; ti < qTerms.length; ti++) { if (haystack.indexOf(qTerms[ti]) !== -1) { matchQ = true; break; } }
+        }
+        var matchB = !brand || (p.brand || '').toLowerCase() === brand.toLowerCase();
+        return matchCat && matchQ && matchB;
+      });
+
+      // Считаем подгруппы
+      groupCounts = {};
+      base.forEach(function(p) {
+        var g = grp(p);
+        groupCounts[g] = (groupCounts[g] || 0) + 1;
+      });
+      var subcats = Object.keys(groupCounts).map(function(g) { return { name: g, count: groupCounts[g] }; });
+      subcats.sort(function(a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+      renderChips(subcats, base.length);
+
+      // Применяем фильтр по выбранной подгруппе
+      filteredProducts = selectedSubcat
+        ? base.filter(function(p) { return grp(p) === selectedSubcat; })
+        : base.slice();
+
+      // Сортируем так, чтобы товары одной подгруппы шли подряд
+      // (группы — по размеру, внутри — по названию)
+      filteredProducts.sort(function(a, b) {
+        var ga = grp(a);
+        var gb = grp(b);
+        if (ga !== gb) {
+          var d = (groupCounts[gb] || 0) - (groupCounts[ga] || 0);
+          if (d) return d;
+          return ga.localeCompare(gb);
+        }
+        return (a.name || '').localeCompare(b.name || '');
+      });
+
+      var heading = document.getElementById('resHeading');
+      if (cat) {
+        heading.textContent = (brand ? 'Бренд ' + brand + ' • ' : '') + 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')';
+      } else if (brand) {
+        heading.textContent = 'Бренд: ' + brand + ' (найдено: ' + filteredProducts.length + ')';
+      } else {
+        heading.textContent = 'Найдено товаров: ' + filteredProducts.length;
+      }
+      if (brand && !cat) { document.getElementById('breadcrumbCat').textContent = brand; }
+
+      document.getElementById('statusBox').style.display = 'none';
+      shownCount = 0;
+      lastGroup = null;
+      document.getElementById('resultsList').innerHTML = '';
+      showMore();
+    }
+
+    // Кнопки-фильтры подгрупп сверху
+    var CHIP_LIMIT = (window.innerWidth <= 768) ? 6 : 12;   // сколько подгрупп показывать сразу
+    var chipsExpanded = false;
+    var lastChips = null;
+
+    function renderChips(subcats, total) {
+      lastChips = { subcats: subcats, total: total };
+      var wrap = document.getElementById('subcatChips');
+      wrap.innerHTML = '';
+      if (subcats.length < 2) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'flex';
+
+      var showAll = chipsExpanded || subcats.length <= CHIP_LIMIT;
+
+      var all = document.createElement('button');
+      all.type = 'button';
+      all.className = 'chip' + (!selectedSubcat ? ' active' : '');
+      all.innerHTML = 'Все подгруппы <span class="chip-count">' + total + '</span>';
+      all.addEventListener('click', function() { setSubcat(''); });
+      wrap.appendChild(all);
+
+      var list = showAll ? subcats.slice() : subcats.slice(0, CHIP_LIMIT);
+
+      // если выбранная подгруппа не попала в видимые — показываем и её
+      if (!showAll && selectedSubcat) {
+        var already = list.some(function(i) { return i.name === selectedSubcat; });
+        if (!already) {
+          var sel = subcats.filter(function(i) { return i.name === selectedSubcat; })[0];
+          if (sel) list.push(sel);
+        }
+      }
+
+      list.forEach(function(item) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (selectedSubcat === item.name ? ' active' : '');
+        b.innerHTML = item.name + ' <span class="chip-count">' + item.count + '</span>';
+        b.addEventListener('click', function() { setSubcat(item.name); });
+        wrap.appendChild(b);
+      });
+
+      if (subcats.length > CHIP_LIMIT) {
+        var t = document.createElement('button');
+        t.type = 'button';
+        t.className = 'chip chip-toggle';
+        t.innerHTML = showAll ? 'Свернуть ▴' : 'Ещё ' + (subcats.length - CHIP_LIMIT) + ' подгрупп ▾';
+        t.addEventListener('click', function() {
+          chipsExpanded = !chipsExpanded;
+          renderChips(lastChips.subcats, lastChips.total);
+        });
+        wrap.appendChild(t);
+      }
+    }
+
+    function setSubcat(sc) {
+      selectedSubcat = sc || '';
+      var params = new URLSearchParams(window.location.search);
+      if (selectedSubcat) { params.set('subcat', selectedSubcat); } else { params.delete('subcat'); }
+      try { history.replaceState(null, '', window.location.pathname + '?' + params.toString()); } catch (e) {}
+      runSearch();
+    }
+
+    function toggleDesc(btn) {
+      var d = btn.previousElementSibling;
+      if (!d) return;
+      var open = d.classList.toggle('open');
+      btn.textContent = open ? 'Свернуть' : 'Подробнее';
+    }
+
+    function showMore() {
+      var list = document.getElementById('resultsList');
+      var toShow = filteredProducts.slice(shownCount, shownCount + PAGE_SIZE);
+
+      toShow.forEach(function(p) {
+        // Заголовок подгруппы, когда она меняется
+        var g = grp(p);
+        if (g !== lastGroup) {
+          var head = document.createElement('div');
+          head.className = 'group-head';
+          var cnt = groupCounts[g] ? groupCounts[g] : '';
+          head.innerHTML = '<span>' + g + '</span>' + (cnt ? '<span class="cnt">' + cnt + ' шт.</span>' : '');
+          list.appendChild(head);
+          lastGroup = g;
+        }
+
+        var card = document.createElement('div');
+        card.className = 'list-item';
+
+        // ссылка на карточку по индексу — работает даже без артикула
+        var href = 'product.html?i=' + allProducts.indexOf(p);
+        var imgHtml = p.img ? '<a href="' + href + '"><img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'"></a>' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
+        var catDisplay = (p.cat1 || p.cat2) ? (p.cat1 || '') + ' / ' + (p.cat2 || '') + (p.cat3 ? ' / ' + p.cat3 : '') : 'Разное';
+        var descHtml = p.desc ? '<div class="list-desc">' + p.desc + '</div><button type="button" class="desc-toggle" onclick="toggleDesc(this)">Подробнее</button>' : '';
+
+        var priceHtml = (p.price && p.price !== '0' && p.price !== '0.00')
+          ? '<div class="list-price">' + p.price + ' руб.</div>'
+          : '<div class="list-price-none">Цена по запросу</div>';
+
+        var safeArt = (p.art || '').replace(/'/g, "\\'");
+        var cartAction = p.art
+          ? "addToCartByArt('" + safeArt + "', window.allProducts)"
+          : "addToCartByIndex(" + allProducts.indexOf(p) + ")";
+
+        card.innerHTML =
+          '<div class="list-img">' + imgHtml + '</div>' +
+          '<div class="list-info">' +
+            '<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">' +
+              '<span style="background: #f1f5f9; color: var(--primary); font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 0; text-transform: uppercase;">' + (p.brand || 'Без бренда') + '</span>' +
+              '<span style="color: #94a3b8; font-size: 12px;">Арт: <span style="font-family: monospace; color: #6a7a8a;">' + (p.art || '') + '</span></span>' +
+            '</div>' +
+            '<a href="' + href + '" style="font-size: 16px; font-weight: 700; color: #1e2235; line-height: 1.3; text-decoration: none; display: block; transition: color 0.2s;" onmouseover="this.style.color=\'var(--accent)\'" onmouseout="this.style.color=\'#1e2235\'">' + p.name + '</a>' +
+            '<div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">' + catDisplay + '</div>' +
+            descHtml +
+          '</div>' +
+          '<div class="list-actions">' +
+            priceHtml +
+            '<button onclick="' + cartAction + '" style="margin-top: 10px; text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 0; border: none; cursor: pointer; transition: 0.2s; width: 100%;">В корзину</button>' +
+          '</div>';
+
+        list.appendChild(card);
+      });
+      shownCount += toShow.length;
+      if (shownCount < filteredProducts.length) { document.getElementById('moreWrap').style.display = 'block'; } else { document.getElementById('moreWrap').style.display = 'none'; }
+    }
+  </script>
+</body>
+</html>

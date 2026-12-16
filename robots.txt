@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Disallow: /search.html
+
+Sitemap: https://sepalist-sudo.github.io/avira-site/sitemap.xml

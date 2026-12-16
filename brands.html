@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бренды — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .page-head { margin-bottom: 24px; }
+    .page-head h1 { font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+    .page-head p { font-size: 14px; color: var(--muted); }
+    .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-bottom: 50px; }
+    .b-card { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 20px; display: flex; flex-direction: column; transition: 0.2s; text-decoration: none; }
+    .b-card:hover { border-color: var(--accent); box-shadow: 0 4px 15px rgba(0,0,0,0.05); transform: translateY(-2px); }
+    .b-logo { height: 70px; display: flex; align-items: center; justify-content: flex-start; margin-bottom: 15px; }
+    .b-logo img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    /* Пока нет логотипа — показываем название бренда текстом */
+    .b-logo-empty::before { content: attr(data-name); font-size: 18px; font-weight: 900; color: var(--dark); letter-spacing: 0.5px; }
+    .b-name { font-size: 16px; font-weight: 900; color: var(--dark); margin-bottom: 6px; line-height: 1.2; }
+    .b-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; flex-grow: 1; margin-bottom: 15px; }
+    .b-link { font-size: 13px; font-weight: 800; color: var(--accent); }
+    .b-card:hover .b-link { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-flex">
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
+      <div>Пн–Пт: 08:00 – 17:00 • <a href="mailto:aviragrupp@mail.ru" style="color:var(--accent); font-weight:700;">aviragrupp@mail.ru</a></div>
+    </div>
+  </div>
+
+  <header class="header-main">
+    <div class="container header-row">
+      <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
+      <nav class="nav">
+        <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="brands.html" class="active">Бренды</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a>
+      </nav>
+      <form class="search-wrap" action="search.html" method="get"><input type="text" name="q" placeholder="Поиск по каталогу..." /><button type="submit">Поиск</button></form>
+      <div class="header-info">
+        <div><a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a><span class="hours">Офис: +375 (162) 25-72-68</span></div>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Бренды</span></div>
+    <div class="page-head"><h1>Торговые марки</h1><p>Мы работаем только с проверенными производителями профессионального инструмента и оборудования. Нажмите на бренд, чтобы посмотреть товары в наличии.</p></div>
+
+    <div class="brands-grid">
+      <a href="search.html?brand=AQUOR" class="b-card"><div class="b-logo" data-name="AQUOR"><img src="img/brands/aquor.png" alt="AQUOR" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">AQUOR</div><div class="b-desc">Насосы и насосные станции для водоснабжения и полива.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=BAUMEISTER" class="b-card"><div class="b-logo" data-name="BAUMEISTER"><img src="img/brands/baumeister.png" alt="BAUMEISTER" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">BAUMEISTER</div><div class="b-desc">Верстаки, шкафы и оснастка для мастерской.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=BINZEL" class="b-card"><div class="b-logo"><img src="img/brands/binzel.png" alt="BINZEL"></div><div class="b-name">BINZEL</div><div class="b-desc">Сварочные горелки, резаки и комплектующие премиум-класса.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=BOSCH" class="b-card"><div class="b-logo"><img src="img/brands/bosch.png" alt="BOSCH"></div><div class="b-name">BOSCH</div><div class="b-desc">Профессиональный электроинструмент, измерительная техника, аксессуары.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=BULL" class="b-card"><div class="b-logo"><img src="img/brands/bull.png" alt="BULL"></div><div class="b-name">BULL</div><div class="b-desc">Садовая и строительная техника, бензоинструмент.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=CHAMPION" class="b-card"><div class="b-logo"><img src="img/brands/champion.png" alt="CHAMPION"></div><div class="b-name">CHAMPION</div><div class="b-desc">Бензо- и электроинструмент, генераторы, садовая техника.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=CROWN" class="b-card"><div class="b-logo" data-name="CROWN"><img src="img/brands/crown.png" alt="CROWN" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">CROWN</div><div class="b-desc">Электро- и ручной инструмент, оснастка, пылесосы и мойки высокого давления.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=DCK" class="b-card"><div class="b-logo"><img src="img/brands/dck.png" alt="DCK"></div><div class="b-name">DCK</div><div class="b-desc">Электроинструмент и оборудование для строительства и ремонта.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=DEWALT" class="b-card"><div class="b-logo" data-name="DEWALT"><img src="img/brands/dewalt.png" alt="DEWALT" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">DEWALT</div><div class="b-desc">Промышленные строительные пылесосы и аксессуары к ним.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=DGM" class="b-card"><div class="b-logo"><img src="img/brands/dgm.png" alt="DGM"></div><div class="b-name">DGM</div><div class="b-desc">Садовая, коммунальная техника и силовое оборудование.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=DWT" class="b-card"><div class="b-logo" data-name="DWT"><img src="img/brands/dwt.png" alt="DWT" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">DWT</div><div class="b-desc">Электро- и ручной инструмент, мойки высокого давления.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=ECO" class="b-card"><div class="b-logo"><img src="img/brands/eco.png" alt="ECO"></div><div class="b-name">ECO</div><div class="b-desc">Очистители высокого давления, насосное оборудование.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=ELAND" class="b-card"><div class="b-logo"><img src="img/brands/eland.png" alt="ELAND"></div><div class="b-name">ELAND</div><div class="b-desc">Электроинструмент, бензотехника и строительное оборудование.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=ELITECH" class="b-card"><div class="b-logo"><img src="img/brands/elitech.png" alt="ELITECH"></div><div class="b-name">ELITECH</div><div class="b-desc">Электроинструмент, станки и строительное оборудование.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=ELITECH%20HD" class="b-card"><div class="b-logo"><img src="img/brands/elitechhd.png" alt="ELITECH HD"></div><div class="b-name">ELITECH HD</div><div class="b-desc">Профессиональная линейка инструмента для тяжелых условий.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20EXPERT" class="b-card"><div class="b-logo"><img src="img/brands/expert.png" alt="EXPERT"></div><div class="b-name">EXPERT</div><div class="b-desc">Ручной инструмент, оснастка и средства индивидуальной защиты.</div><div class="b-link">Запросить счёт →</div></a>
+      <a href="search.html?brand=FISKARS" class="b-card"><div class="b-logo"><img src="img/brands/fiskars.png" alt="FISKARS"></div><div class="b-name">FISKARS</div><div class="b-desc">Премиальный садовый инструмент и инвентарь.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=GEPARD" class="b-card"><div class="b-logo"><img src="img/brands/gepard.png" alt="GEPARD"></div><div class="b-name">GEPARD</div><div class="b-desc">Электроинструмент, садовая и силовая техника.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=GRANDFAR" class="b-card"><div class="b-logo" data-name="GRANDFAR"><img src="img/brands/grandfar.png" alt="GRANDFAR" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">GRANDFAR</div><div class="b-desc">Насосное оборудование: станции, циркуляционные, дренажные и скважинные насосы.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20HDC" class="b-card"><div class="b-logo"><img src="img/brands/hdc.png" alt="HDC"></div><div class="b-name">HDC</div><div class="b-desc">Строительное оборудование и техника для бетона.</div><div class="b-link">Запросить счёт →</div></a>
+      <a href="search.html?brand=HYUNDAI" class="b-card"><div class="b-logo" data-name="HYUNDAI"><img src="img/brands/hyundai.png" alt="HYUNDAI" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">HYUNDAI</div><div class="b-desc">Садовая техника, генераторы и силовое оборудование.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20KAPRO" class="b-card"><div class="b-logo"><img src="img/brands/kapro.png" alt="KAPRO"></div><div class="b-name">KAPRO</div><div class="b-desc">Измерительный, разметочный и строительный инструмент.</div><div class="b-link">Запросить счёт →</div></a>
+      <a href="search.html?brand=MAKITA" class="b-card"><div class="b-logo"><img src="img/brands/makita.png" alt="MAKITA"></div><div class="b-name">MAKITA</div><div class="b-desc">Электро- и аккумуляторный инструмент для строительства и ремонта.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=MARKAL" class="b-card"><div class="b-logo"><img src="img/brands/markal.png" alt="MARKAL"></div><div class="b-name">MARKAL</div><div class="b-desc">Профессиональные маркеры, мелки и маркировочные материалы.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=MIKKELE" class="b-card"><div class="b-logo" data-name="MIKKELE"><img src="img/brands/mikkele.png" alt="MIKKELE" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">MIKKELE</div><div class="b-desc">Бензоинструмент, сварочное и пневмооборудование, генераторы.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=QBRICK" class="b-card"><div class="b-logo"><img src="img/brands/qbrick.png" alt="QBRICK"></div><div class="b-name">QBRICK</div><div class="b-desc">Модульные системы хранения, ящики и органайзеры.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=SKIL" class="b-card"><div class="b-logo"><img src="img/brands/skil.png" alt="SKIL"></div><div class="b-name">SKIL</div><div class="b-desc">Электроинструмент для дома, дачи и мастерской.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=SOLA" class="b-card"><div class="b-logo"><img src="img/brands/sola.png" alt="SOLA"></div><div class="b-name">SOLA</div><div class="b-desc">Высокоточные измерительные приборы (уровни, рулетки).</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=SOLARIS" class="b-card"><div class="b-logo"><img src="img/brands/solaris.png" alt="SOLARIS"></div><div class="b-name">SOLARIS</div><div class="b-desc">Садовая техника, бензоинструмент и силовое оборудование.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=SOLIDE" class="b-card"><div class="b-logo"><img src="img/brands/solide.png" alt="SOLIDE"></div><div class="b-name">SOLIDE</div><div class="b-desc">Оснастка, расходные материалы и строительный крепеж.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SPLITSTONE" class="b-card"><div class="b-logo"><img src="img/brands/splitsown.png" alt="SPLITSTONE"></div><div class="b-name">SPLITSTONE</div><div class="b-desc">Оборудование для бетонных работ и строительной индустрии.</div><div class="b-link">Запросить счёт →</div></a>
+      <a href="search.html?brand=STIHL" class="b-card"><div class="b-logo"><img src="img/brands/stihl.png" alt="STIHL"></div><div class="b-name">STIHL</div><div class="b-desc">Бензопилы, триммеры и профессиональная садовая техника.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=TOPTUL" class="b-card"><div class="b-logo"><img src="img/brands/toptul.png" alt="TOPTUL"></div><div class="b-name">TOPTUL</div><div class="b-desc">Профессиональный ручной инструмент и наборы для автосервисов.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=VELLES" class="b-card"><div class="b-logo" data-name="VELLES"><img src="img/brands/velles.png" alt="VELLES" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">VELLES</div><div class="b-desc">Бензиновые культиваторы, двигатели и оснастка.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="search.html?brand=WORTEX" class="b-card"><div class="b-logo"><img src="img/brands/wortex.png" alt="WORTEX"></div><div class="b-name">WORTEX</div><div class="b-desc">Надежный инструмент и оборудование для дома и дачи.</div><div class="b-link">Смотреть товары →</div></a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script>window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });</script>
+</body>
+</html>

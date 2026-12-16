@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О компании — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .page-head { margin-bottom: 30px; }
+    .page-head h1 { font-size: 28px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+    .page-head p { font-size: 16px; color: var(--muted); }
+    .about-text { background: #fff; border: 1px solid var(--line); padding: 30px; margin-bottom: 40px; }
+    .about-text p { margin-bottom: 15px; line-height: 1.6; color: var(--text); font-size: 15px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .section-title { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 20px; }
+    .adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 50px; }
+    .adv-card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--primary); padding: 20px; }
+    .adv-card h4 { font-size: 15px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+    .adv-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    @media (max-width: 980px) { .adv-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .adv-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-flex">
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
+      <div>Пн–Пт: 08:00 – 17:00 • <a href="mailto:aviragrupp@mail.ru" style="color:var(--accent); font-weight:700;">aviragrupp@mail.ru</a></div>
+    </div>
+  </div>
+
+  <header class="header-main">
+    <div class="container header-row">
+      <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
+      <nav class="nav">
+        <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="brands.html">Бренды</a><a href="about.html" class="active">О компании</a><a href="contacts.html">Контакты</a>
+      </nav>
+      <form class="search-wrap" action="search.html" method="get"><input type="text" name="q" placeholder="Поиск по каталогу..." /><button type="submit">Поиск</button></form>
+      <div class="header-info">
+        <div><a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a><span class="hours">Офис: +375 (162) 25-72-68</span></div>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>О компании</span></div>
+    <div class="page-head"><h1>О компании «АвираГруппСтрой»</h1><p>Оптовый центр снабжения строительных организаций в Бресте</p></div>
+
+    <div class="about-text">
+      <p><strong>ЧТУП «АвираГруппСтрой»</strong> — это надежный поставщик профессионального электро- и бензоинструмента, строительного оборудования, запасных частей и расходных материалов. Мы работаем на рынке Республики Беларусь с 24 сентября 2014 года.</p>
+      <p>Наша главная задача — обеспечивать строительные организации, мастеров и частных лиц качественным инструментом ведущих мировых и отечественных брендов. Мы ценим время наших клиентов, поэтому всегда держим широкий ассортимент самых востребованных товаров на собственном складе в Бресте.</p>
+      <p>Одно из ключевых направлений нашей работы — это подбор и поставка запасных частей для электро- и бензоинструмента. Если у вас сломалась техника, мы поможем найти нужные комплектующие и вернем инструмент в строй.</p>
+    </div>
+
+    <h2 class="section-title">Почему строительные организации выбирают нас</h2>
+    <div class="adv-grid">
+      <div class="adv-card"><h4>Комплектация по смете</h4><p>Подберем весь необходимый инструмент и расходные материалы под ваш объект и смету.</p></div>
+      <div class="adv-card"><h4>Документы</h4><p>Предоставляем полный пакет закрывающих документов, работаем с НДС и без.</p></div>
+      <div class="adv-card"><h4>Подбор запчастей</h4><p>Поможем найти и заказать редкие запчасти по схеме или артикулу.</p></div>
+      <div class="adv-card"><h4>Удобный склад</h4><p>Самовывоз со склада в Бресте или доставка транспортными компаниями по РБ.</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script>window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });</script>
+</body>
+</html>

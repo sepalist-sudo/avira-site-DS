@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карточка товара — ЧТУП «АвираГруппСтрой»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: start; }
+    .product-image-box { background: #fff; border: 1px solid var(--line); border-radius: 0; height: 450px; display: flex; align-items: center; justify-content: center; padding: 20px; position: sticky; top: 100px; }
+    .product-image-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .product-info-box { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 24px; }
+    .product-brand { font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .product-title { font-size: 26px; font-weight: 800; color: var(--dark); line-height: 1.3; margin-bottom: 12px; }
+    .product-meta { font-size: 13px; color: var(--muted); margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .product-meta strong { color: var(--text); }
+
+    .product-price-block { margin-bottom: 25px; }
+    .product-price { font-size: 32px; font-weight: 900; color: var(--price); margin-bottom: 8px; }
+    .product-price-none { font-size: 20px; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
+    .product-availability { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+    .product-btn { background: var(--accent); color: #fff; border: none; border-radius: 0; width: 100%; padding: 15px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
+    .product-btn:hover { background: var(--accent-hover); }
+
+    .product-tabs { border-top: 1px solid var(--line); padding-top: 20px; }
+    .tabs-header { display: flex; gap: 10px; margin-bottom: 15px; }
+    .tab-btn { background: #f8fafc; border: 1px solid var(--line); padding: 10px 20px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s; border-radius: 0; }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    
+    .tab-content { font-size: 14px; color: var(--text); line-height: 1.6; }
+    .specs-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .specs-table td { padding: 10px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+    .specs-table td:first-child { font-weight: 700; color: var(--muted); width: 40%; }
+    .specs-raw { white-space: pre-line; font-size: 13.5px; line-height: 1.6; padding: 14px 16px; background: #f8fafc; border: 1px solid var(--line); margin-bottom: 15px; }
+
+    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 0; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
+    .toast-notification.show { transform: translateY(0); opacity: 1; }
+    .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
+
+    @media (max-width: 980px) {
+      .product-layout { grid-template-columns: 1fr; gap: 20px; }
+      .product-image-box { position: static; height: 350px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container top-flex">
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
+      <div>Пн–Пт: 08:00 – 17:00 • <a href="mailto:aviragrupp@mail.ru" style="color:var(--accent); font-weight:700;">aviragrupp@mail.ru</a></div>
+    </div>
+  </div>
+
+  <header class="header-main">
+    <div class="container header-row">
+      <a href="index.html" class="logo">
+        <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="brands.html">Бренды</a>
+        <a href="about.html">О компании</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <form class="search-wrap" action="search.html" method="get">
+        <input type="text" name="q" placeholder="Поиск по каталогу..." />
+        <button type="submit">Поиск</button>
+      </form>
+      <div class="header-info">
+        <div>
+          <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
+          <span class="hours">Офис: +375 (162) 25-72-68</span>
+        </div>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="breadcrumbName">Загрузка...</span>
+    </div>
+    <div id="productContainer">
+      <div style="text-align: center; padding: 50px; color: var(--muted);">Загрузка данных о товаре...</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast-notification">
+    <strong>Успешно!</strong>
+    <span id="toastText">Товар добавлен в корзину</span>
+  </div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  
+  <script>
+    window.allProducts = [];
+    var currentProduct = null;
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      var params = new URLSearchParams(window.location.search);
+      var art = params.get('art');
+      var idx = params.get('i');
+      if (!art && (idx === null || idx === '')) { showEmpty('Товар не указан в адресе страницы.'); return; }
+
+      loadAllProducts(function(loadedProducts) {
+        window.allProducts = loadedProducts;
+        if (idx !== null && idx !== '') {
+          var n = parseInt(idx, 10);
+          if (!isNaN(n) && n >= 0 && n < allProducts.length) { currentProduct = allProducts[n]; }
+        }
+        if (!currentProduct && art) {
+          currentProduct = allProducts.find(function(p) { return p.art === art; });
+        }
+        if (!currentProduct) { showEmpty('Товар не найден в базе.'); return; }
+        renderProduct(currentProduct);
+      });
+    });
+
+    function showEmpty(msg) {
+      document.getElementById('breadcrumbName').textContent = 'Товар не найден';
+      document.getElementById('productContainer').innerHTML = 
+        '<div style="padding: 40px; text-align: center; color: var(--muted); background: #fff; border: 1px solid var(--line); margin-bottom: 40px;">' +
+          '<h2 style="margin-bottom: 15px; color: var(--dark); font-weight: 800;">Ой, что-то пошло не так</h2><p>' + msg + '</p>' +
+          '<a href="catalog.html" style="display: inline-block; margin-top: 20px; background: var(--primary); color: #fff; padding: 10px 20px; font-weight: 700; text-decoration: none;">← Вернуться в каталог</a>' +
+        '</div>';
+    }
+
+    function renderProduct(p) {
+      document.title = (p.name || 'Товар') + ' — АвираГруппСтрой';
+      document.getElementById('breadcrumbName').textContent = p.name || 'Товар';
+
+      var hasPrice = p.price && p.price !== '0' && p.price !== '0.00';
+      var priceHtml = hasPrice ? '<div class="product-price">' + p.price + ' руб.</div>' : '<div class="product-price-none">Цена по запросу</div>';
+      var imgHtml = p.img ? '<img src="' + p.img + '" onerror="this.style.display=\'none\'; document.getElementById(\'noPhotoMsg\').style.display=\'block\';"><div id="noPhotoMsg" style="display:none; color: #cbd5e1; font-size: 14px;">Нет фото</div>' : '<div style="color: #cbd5e1; font-size: 14px;">Нет фото</div>';
+      var safeArt = (p.art || '').replace(/'/g, "\\'");
+      var cartAction = p.art
+        ? "addToCartByArt('" + safeArt + "', window.allProducts)"
+        : "addToCartByIndex(" + allProducts.indexOf(p) + ")";
+
+      var specsHtml = p.specs ? '<div class="specs-raw">' + p.specs + '</div>' : '';
+
+      var html = 
+        '<div class="product-layout"><div class="product-image-box">' + imgHtml + '</div><div class="product-info-box">' +
+            '<div class="product-brand">' + (p.brand || 'Без бренда') + '</div><h1 class="product-title">' + (p.name || '') + '</h1>' +
+            '<div class="product-meta">Артикул: <strong>' + (p.art || '') + '</strong> • Раздел: ' + (p.cat1 || 'Разное') + ' / ' + (p.cat2 || 'Разное') + '</div>' +
+            '<div class="product-price-block">' + priceHtml + '<div class="product-availability">Наличие: <strong style="color:#2e7d32;">Есть на складе</strong></div>' +
+              '<button class="product-btn" onclick="' + cartAction + '">Добавить в корзину</button></div>' +
+            '<div class="product-tabs"><div class="tabs-header"><button class="tab-btn active" onclick="switchTab(\'desc\', this)">Описание</button><button class="tab-btn" onclick="switchTab(\'specs\', this)">Характеристики</button></div>' +
+              '<div id="tab-desc" class="tab-content" style="display: block;">' + (p.desc ? '<p>' + p.desc + '</p>' : '<p style="color: var(--muted);">Описание для этого товара пока не добавлено.</p>') + '</div>' +
+              '<div id="tab-specs" class="tab-content" style="display: none;">' + specsHtml + '<table class="specs-table">' +
+                  '<tr><td>Бренд</td><td>' + (p.brand || '—') + '</td></tr><tr><td>Артикул</td><td>' + (p.art || '—') + '</td></tr>' +
+                  '<tr><td>Раздел</td><td>' + (p.cat1 || '—') + '</td></tr><tr><td>Подкатегория</td><td>' + (p.cat2 || '—') + '</td></tr>' +
+                '</table><p style="font-size: 12.5px; color: var(--muted); margin-top: 15px;">* Точные характеристики и комплектацию уточняйте у менеджера</p></div></div></div></div>';
+      document.getElementById('productContainer').innerHTML = html;
+    }
+
+    function switchTab(tabId, btn) {
+      var contents = document.querySelectorAll('.tab-content');
+      for(var i = 0; i < contents.length; i++) { contents[i].style.display = 'none'; }
+      var buttons = document.querySelectorAll('.tab-btn');
+      for(var i = 0; i < buttons.length; i++) { buttons[i].classList.remove('active'); }
+      document.getElementById('tab-' + tabId).style.display = 'block';
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
